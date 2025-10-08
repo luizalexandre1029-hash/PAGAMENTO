@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<title>Pagamento via Pix</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  /* ======== ESTILO GERAL ======== */
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: "Poppins", Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #e53935, #1e88e5); /* Vermelho + Azul fortes */
+    color: #0c0101;
+    padding: 20px;
+  }
+
+  h1 {
+    margin-bottom: 10px;
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+  }
+
+  p {
+    font-size: 1.1rem;
+  }
+
+  /* ======== BOTÕES ======== */
+  button {
+    background: #ff3d00; /* Vermelho vivo */
+    color: #fff;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: all 0.3s;
+    margin: 10px 0;
+  }
+
+  button:hover {
+    background: #d32f2f; /* Vermelho escuro hover */
+    transform: scale(1.05);
+  }
+
+  .copy-btn {
+    margin-left: 8px;
+    background: #1976d2; /* Azul */
+  }
+
+  .copy-btn:hover {
+    background: #0d47a1; /* Azul escuro hover */
+  }
+
+  /* ======== ÁREA DO PAGAMENTO ======== */
+  #pagamento {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    margin-top: 30px;
+  }
+
+  #pagamento.mostrar {
+    display: block;
+    opacity: 1;
+  }
+
+  img {
+    max-width: 40%;
+    height: auto;
+    margin: 20px 0;
+    border-radius: 20px;
+    opacity: 0.85;
+    transition: opacity 0.3s;
+  }
+
+  img:hover {
+    opacity: 1;
+  }
+
+  /* ======== FOOTER ======== */
+  footer {
+    margin-top: 30px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  /* ======== RESPONSIVO ======== */
+  @media (max-width: 480px) {
+    h1 {
+      font-size: 1.8rem;
+    }
+
+    p {
+      font-size: 1rem;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 0.95rem;
+    }
+
+    img {
+      max-width: 70%;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <h1>Pague com Pix</h1>
+  <p>Valor fixo: <strong>R$ 50,00</strong></p>
+
+  <!-- Botão de pagamento -->
+  <button id="pagarBtn">💰 Pagar agora</button>
+
+  <!-- Área que aparece depois do clique -->
+  <div id="pagamento">
+    <h2>Escaneie o QR Code abaixo:</h2>
+    <img src="pix.jpg" alt="QR Pix"/>
+    <p>Ou use a chave Pix:</p>
+    <p>
+      <span id="pixKey">meuchave@exemplo.com</span>
+      <button class="copy-btn" onclick="copyPix()">Copiar</button>
+    </p>
+  </div>
+
+  <footer>© 2025 - Pagamento Seguro com Pix 💸</footer>
+
+  <script>
+    function copyPix(){
+      const text = document.getElementById("pixKey").innerText;
+      navigator.clipboard.writeText(text).then(()=>alert("✅ Chave Pix copiada!"));
+    }
+
+    document.getElementById("pagarBtn").addEventListener("click", ()=>{
+      document.getElementById("pagamento").classList.add("mostrar");
+      document.getElementById("pagarBtn").style.display = "none";
+    });
+  </script>
+
+</body>
+</html>
